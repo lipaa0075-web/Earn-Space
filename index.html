@@ -197,27 +197,38 @@
             100% { transform: rotate(360deg); }
         }
 
-        /* Monetag Popup Style */
-        .monetag-popup {
+        /* Telegram Style Monetag Popup */
+        .telegram-popup {
             background: white;
             border-radius: 12px;
-            padding: 20px;
+            padding: 0;
             text-align: center;
             box-shadow: 0 10px 30px rgba(0,0,0,0.3);
             max-width: 320px;
             width: 90%;
+            overflow: hidden;
         }
 
-        .monetag-header {
-            background: linear-gradient(135deg, #667eea, #764ba2);
+        .telegram-header {
+            background: #0088cc;
             color: white;
             padding: 15px;
-            border-radius: 10px 10px 0 0;
-            margin: -20px -20px 20px -20px;
+            text-align: left;
+        }
+
+        .telegram-content {
+            padding: 20px;
+            color: #333;
+        }
+
+        .telegram-footer {
+            padding: 15px;
+            background: #f8f8f8;
+            border-top: 1px solid #e0e0e0;
         }
 
         .continue-btn {
-            background: linear-gradient(135deg, #4CAF50, #45a049);
+            background: #0088cc;
             color: white;
             border: none;
             padding: 12px 30px;
@@ -226,12 +237,21 @@
             font-weight: bold;
             cursor: pointer;
             transition: all 0.3s ease;
-            margin-top: 15px;
+            width: 100%;
         }
 
         .continue-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+            background: #0077b3;
+        }
+
+        .reward-badge {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+            display: inline-block;
         }
     </style>
 </head>
@@ -246,36 +266,41 @@
         <p class="text-sm mt-2">দয়া করে কিছুক্ষণ অপেক্ষা করুন</p>
     </div>
 
-    <!-- Monetag Popup Screen -->
-    <div id="monetagPopup" class="fixed inset-0 bg-black bg-opacity-70 z-50 hidden flex items-center justify-center p-4">
-        <div class="monetag-popup">
-            <div class="monetag-header">
+    <!-- Telegram Style Monetag Popup -->
+    <div id="telegramPopup" class="fixed inset-0 bg-black bg-opacity-70 z-50 hidden flex items-center justify-center p-4">
+        <div class="telegram-popup">
+            <div class="telegram-header">
                 <h3 class="text-lg font-bold">🎁 রিওয়ার্ড অ্যাড</h3>
-                <p class="text-sm opacity-90">বিজ্ঞাপন দেখে উপার্জন করুন</p>
+                <p class="text-sm opacity-90">Monetag</p>
             </div>
             
-            <div class="space-y-3 mb-4">
-                <div class="flex items-center justify-between p-2 bg-gray-100 rounded">
+            <div class="telegram-content">
+                <div class="reward-badge">
+                    🎉 ০.৫০ ৳ রিওয়ার্ড!
+                </div>
+                <p class="text-sm text-gray-600 mb-4">
+                    বিজ্ঞাপন দেখে পুরস্কার পান! "কন্টিনিউ" বাটনে ক্লিক করুন এবং অ্যাড দেখে <strong>০.৫০ ৳</strong> উপার্জন করুন।
+                </p>
+                
+                <div class="flex items-center justify-between p-3 bg-gray-100 rounded-lg mb-3">
                     <span class="text-sm">অ্যাড দেখার পুরস্কার:</span>
                     <span class="font-bold text-green-600">০.৫০ ৳</span>
                 </div>
-                <div class="flex items-center justify-between p-2 bg-gray-100 rounded">
-                    <span class="text-sm">ন্যূনতম উত্তোলন:</span>
-                    <span class="font-bold text-blue-600">১০০০ ৳</span>
+                
+                <div class="flex items-center justify-between p-3 bg-gray-100 rounded-lg">
+                    <span class="text-sm">মোট উপার্জন:</span>
+                    <span class="font-bold text-blue-600" id="currentEarnings">০.০০ ৳</span>
                 </div>
             </div>
 
-            <p class="text-sm text-gray-600 mb-4">
-                "কন্টিনিউ" বাটনে ক্লিক করে অ্যাড দেখুন এবং <strong>০.৫০ ৳</strong> পুরস্কার পান
-            </p>
-
-            <button id="continueBtn" class="continue-btn w-full">
-                <i class="fas fa-play-circle mr-2"></i> কন্টিনিউ
-            </button>
-
-            <button id="closeMonetag" class="text-gray-500 text-sm mt-3 hover:text-gray-700">
-                বাতিল করুন
-            </button>
+            <div class="telegram-footer">
+                <button id="continueBtn" class="continue-btn">
+                    <i class="fas fa-play-circle mr-2"></i> কন্টিনিউ
+                </button>
+                <button id="closeTelegramPopup" class="text-gray-500 text-sm mt-3 hover:text-gray-700 w-full">
+                    বাতিল করুন
+                </button>
+            </div>
         </div>
     </div>
 
@@ -410,19 +435,6 @@
                             শেয়ার করুন
                         </button>
                     </div>
-                    
-                    <div class="flex items-center p-4 bg-white bg-opacity-10 rounded-xl">
-                        <div class="w-12 h-12 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full flex items-center justify-center mr-4">
-                            <i class="fas fa-tasks text-white"></i>
-                        </div>
-                        <div class="flex-grow">
-                            <h3 class="font-bold">টাস্ক সম্পন্ন করুন</h3>
-                            <p class="text-sm opacity-80">বিভিন্ন টাস্ক সম্পন্ন করে উপার্জন করুন</p>
-                        </div>
-                        <button class="btn-3d text-white py-2 px-4 rounded-lg text-sm" id="viewTasks">
-                            দেখুন
-                        </button>
-                    </div>
                 </div>
             </div>
         </div>
@@ -454,8 +466,8 @@
                         </select>
                     </div>
 
-                    <div id="methodDetails" class="hidden">
-                        <label class="block text-sm font-medium mb-2" id="methodLabel">মোবাইল নম্বর</label>
+                    <div id="methodDetails">
+                        <label class="block text-sm font-medium mb-2" id="methodLabel">bKash নম্বর</label>
                         <input type="text" id="accountNumber" class="w-full p-3 rounded-lg bg-white bg-opacity-10 border border-white border-opacity-20 text-white" placeholder="01XXXXXXXXX">
                     </div>
                     
@@ -576,35 +588,61 @@
             }
         }
 
-        // Show Monetag Popup
-        function showMonetagPopup() {
-            document.getElementById('monetagPopup').classList.remove('hidden');
+        // Show Telegram Style Popup
+        function showTelegramPopup() {
+            document.getElementById('telegramPopup').classList.remove('hidden');
+            document.getElementById('currentEarnings').textContent = user.balance.toFixed(2) + ' ৳';
         }
 
-        // Hide Monetag Popup
-        function hideMonetagPopup() {
-            document.getElementById('monetagPopup').classList.add('hidden');
+        // Hide Telegram Popup
+        function hideTelegramPopup() {
+            document.getElementById('telegramPopup').classList.add('hidden');
+        }
+
+        // Save user data to localStorage
+        function saveUserData() {
+            localStorage.setItem('earnSpaceUser', JSON.stringify(user));
+        }
+
+        // Load user data from localStorage
+        function loadUserData() {
+            const saved = localStorage.getItem('earnSpaceUser');
+            return saved ? JSON.parse(saved) : null;
         }
 
         // Handle Ad Watch
         function handleWatchAd() {
-            showMonetagPopup();
+            showTelegramPopup();
         }
 
-        // Handle Continue Button Click
+        // Handle Continue Button Click - FIXED VERSION
         function handleContinueAd() {
             showLoading();
-            hideMonetagPopup();
+            hideTelegramPopup();
 
             // Show Monetag Rewarded Popup
             show_10139746('pop').then(() => {
-                // User watched ad successfully
+                // User watched ad successfully - ADD BALANCE HERE
                 user.totalAds++;
                 user.adsWatched++;
                 user.balance += 0.50;
+                
+                saveUserData();
                 updateUI();
                 hideLoading();
                 showNotification('সফলভাবে বিজ্ঞাপন দেখা হয়েছে! ০.৫০ ৳ যোগ করা হয়েছে।', 'success');
+                
+                // Send notification to Telegram
+                sendToTelegram(`
+🎉 <b>নতুন অ্যাড দেখেছেন!</b>
+
+👤 <b>ইউজার:</b> ${user.name}
+📱 <b>ইউজারনেম:</b> @${user.username}
+💰 <b>পাওয়া:</b> ০.৫০ ৳
+📊 <b>মোট ব্যালেন্স:</b> ${user.balance.toFixed(2)} ৳
+📅 <b>তারিখ:</b> ${new Date().toLocaleString('bn-BD')}
+                `);
+                
             }).catch((error) => {
                 // User closed ad or error occurred
                 hideLoading();
@@ -612,23 +650,53 @@
             });
         }
 
+        // Handle Referral System
+        function handleReferral() {
+            user.totalReferrals++;
+            user.activeReferrals++;
+            user.referralEarnings += 20.00;
+            user.balance += 20.00;
+            
+            saveUserData();
+            updateUI();
+            showNotification('রেফারেল সফল! ২০.০০ ৳ বোনাস পেয়েছেন।', 'success');
+            
+            // Send notification to Telegram
+            sendToTelegram(`
+👥 <b>নতুন রেফারেল!</b>
+
+👤 <b>রেফারার:</b> ${user.name}
+📱 <b>ইউজারনেম:</b> @${user.username}
+💰 <b>বোনাস:</b> ২০.০০ ৳
+📊 <b>মোট রেফারেল:</b> ${user.totalReferrals}
+📅 <b>তারিখ:</b> ${new Date().toLocaleString('bn-BD')}
+            `);
+        }
+
+        // Initialize user data
+        let user = {
+            id: "guest",
+            name: "Guest User", 
+            username: "guest",
+            photo: "https://via.placeholder.com/50",
+            balance: 0,
+            totalAds: 0,
+            tasks: 0,
+            adsWatched: 0,
+            totalReferrals: 0,
+            activeReferrals: 0,
+            referralEarnings: 0
+        };
+
         // Initialize
         document.addEventListener('DOMContentLoaded', function() {
             createCoins();
             
-            let user = { 
-                id: "guest", 
-                name: "Guest", 
-                username: "guest", 
-                photo: "https://via.placeholder.com/50", 
-                balance: 0, 
-                totalAds: 0, 
-                tasks: 0, 
-                adsWatched: 0,
-                totalReferrals: 0,
-                activeReferrals: 0,
-                referralEarnings: 0
-            };
+            // Load user data from localStorage
+            const savedUser = loadUserData();
+            if (savedUser) {
+                user = savedUser;
+            }
 
             // Initialize Telegram Web App
             if (window.Telegram && window.Telegram.WebApp) {
@@ -642,9 +710,13 @@
                     user.name = tgUser.first_name + (tgUser.last_name ? " " + tgUser.last_name : "");
                     user.username = tgUser.username || "guest";
                     user.photo = tgUser.photo_url || "https://via.placeholder.com/50";
+                    
+                    // Save updated user data
+                    saveUserData();
                 }
             }
             
+            // Update UI with user data
             document.getElementById("userName").innerText = user.name;
             document.getElementById("userUsername").innerText = "@" + user.username;
             document.getElementById("userPhoto").src = user.photo;
@@ -660,8 +732,8 @@
             // Continue Button
             document.getElementById("continueBtn").addEventListener("click", handleContinueAd);
 
-            // Close Monetag Popup
-            document.getElementById("closeMonetag").addEventListener("click", hideMonetagPopup);
+            // Close Telegram Popup
+            document.getElementById("closeTelegramPopup").addEventListener("click", hideTelegramPopup);
 
             // Tab switching
             document.querySelectorAll('.tab').forEach(tab => {
@@ -683,18 +755,27 @@
                 });
             });
             
-            // Share referral link
+            // Share referral link - WITH BONUS
             document.getElementById('shareReferral').addEventListener('click', function() {
                 const link = document.getElementById('referralLink').innerText;
                 if (navigator.share) {
                     navigator.share({
                         title: 'Earn Space X - টাকা উপার্জন করুন',
-                        text: 'Earn Space X এ যোগ দিন এবং বিজ্ঞাপন দেখে টাকা উপার্জন করুন!',
+                        text: 'Earn Space X এ যোগ দিন এবং বিজ্ঞাপন দেখে টাকা উপার্জন করুন! রেফারেল দিয়ে ২০ ৳ বোনাস পান।',
                         url: link
+                    }).then(() => {
+                        // Simulate referral bonus when shared
+                        setTimeout(() => {
+                            handleReferral();
+                        }, 2000);
                     });
                 } else {
                     navigator.clipboard.writeText(link).then(() => {
                         showNotification('রেফারেল লিংক কপি করা হয়েছে! শেয়ার করুন।', 'success');
+                        // Simulate referral bonus when copied
+                        setTimeout(() => {
+                            handleReferral();
+                        }, 2000);
                     });
                 }
             });
@@ -704,37 +785,32 @@
                 if (navigator.share) {
                     navigator.share({
                         title: 'Earn Space X - টাকা উপার্জন করুন',
-                        text: 'Earn Space X এ যোগ দিন এবং বিজ্ঞাপন দেখে টাকা উপার্জন করুন!',
+                        text: 'Earn Space X এ যোগ দিন এবং বিজ্ঞাপন দেখে টাকা উপার্জন করুন! রেফারেল দিয়ে ২০ ৳ বোনাস পান।',
                         url: link
+                    }).then(() => {
+                        // Simulate referral bonus when shared
+                        setTimeout(() => {
+                            handleReferral();
+                        }, 2000);
                     });
                 } else {
                     navigator.clipboard.writeText(link).then(() => {
                         showNotification('রেফারেল লিংক কপি করা হয়েছে! শেয়ার করুন।', 'success');
+                        // Simulate referral bonus when copied
+                        setTimeout(() => {
+                            handleReferral();
+                        }, 2000);
                     });
                 }
-            });
-            
-            // View tasks
-            document.getElementById('viewTasks').addEventListener('click', function() {
-                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-                document.querySelector('[data-tab="earn"]').classList.add('active');
-                document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
-                document.getElementById('earn-tab').classList.remove('hidden');
             });
 
             // Withdraw method change
             document.getElementById('withdrawMethod').addEventListener('change', function() {
-                const methodDetails = document.getElementById('methodDetails');
                 const methodLabel = document.getElementById('methodLabel');
                 const accountNumber = document.getElementById('accountNumber');
                 
-                if (this.value) {
-                    methodDetails.classList.remove('hidden');
-                    methodLabel.textContent = this.value.toUpperCase() + ' নম্বর';
-                    accountNumber.placeholder = '01XXXXXXXXX';
-                } else {
-                    methodDetails.classList.add('hidden');
-                }
+                methodLabel.textContent = this.value.toUpperCase() + ' নম্বর';
+                accountNumber.placeholder = '01XXXXXXXXX';
             });
             
             // Withdraw request
@@ -775,6 +851,7 @@
                 
                 sendToTelegram(telegramMessage).then(() => {
                     user.balance -= amount;
+                    saveUserData();
                     updateUI();
                     hideLoading();
                     showNotification(`উত্তোলনের অনুরোধ পাঠানো হয়েছে! ${amount.toFixed(2)} ৳`, 'success');
@@ -782,7 +859,6 @@
                     // Reset form
                     document.getElementById('withdrawAmount').value = '';
                     document.getElementById('accountNumber').value = '';
-                    document.getElementById('methodDetails').classList.add('hidden');
                 });
             });
             
